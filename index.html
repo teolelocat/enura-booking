@@ -8,159 +8,111 @@
 <title>Prices and booking | Enura</title>
 <meta name="description" content="Per-video prices for clinic explainer graphics, and a 15-minute no-pressure call to talk style.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" href="figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="bricolage-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="figtree-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{
-  font-family:"Figtree";
-  src:url("figtree.woff2") format("woff2");
-  font-weight:300 900;
-  font-display:swap;
-}
+@font-face{font-family:"Bricolage Grotesque";src:url("bricolage-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("bricolage-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Figtree";src:url("figtree-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url("figtree-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Figtree";src:url("figtree-600.woff2") format("woff2");font-weight:600;font-display:swap}
 :root{
-  --tint:#f6f2fb;
-  --ink:#251a3a;
-  --muted:#685e7d;
-  --card:#ffffff;
-  --line:#ebe4f5;
-  --teal:#50d3cf;
-  --violet:#9d76f8;
-  --pink:#f46fbf;
-  --peach:#fca590;
-  --butter:#e1ce7f;
-  --brand:linear-gradient(90deg,var(--teal),var(--violet) 38%,var(--pink) 70%,var(--peach));
-  --shadow:0 1px 2px rgba(37,26,58,.05),0 18px 40px -22px rgba(76,46,130,.28);
+  --deep:#5A43D6; --mid:#9C89F2; --light:#CFC4FB;
+  --ink:#1F1B2E; --ink-soft:#5C5670;
+  --paper:#FAF7F2; --white:#FFFFFF; --line:#E9E3D8;
+  --pv1:#F1ECFD; --pv2:#E6DEFB;
+  --head:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;
-  font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  font-size:17px;
-  line-height:1.55;
-  color:var(--ink);
-  background:var(--tint);
-  overflow-x:hidden;
-  position:relative;
-  min-height:100vh;
-}
-/* backdrop: soft circles plus one faint ring that echoes the logo */
-.backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.backdrop span{position:absolute;border-radius:50%}
-.c1{width:620px;height:620px;right:-180px;top:-220px;background:radial-gradient(circle at 40% 60%,rgba(244,111,191,.20),rgba(244,111,191,0) 68%)}
-.c2{width:560px;height:560px;left:-220px;top:280px;background:radial-gradient(circle at 60% 40%,rgba(80,211,207,.22),rgba(80,211,207,0) 68%)}
-.c3{width:440px;height:440px;right:8%;bottom:-200px;background:radial-gradient(circle,rgba(252,165,144,.22),rgba(252,165,144,0) 68%)}
-.ring{
-  width:520px;height:520px;right:-140px;top:-170px;
-  padding:3px;
-  background:conic-gradient(from 200deg,var(--teal),var(--violet),var(--pink),var(--peach),var(--butter),var(--teal));
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));
-          mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));
-  opacity:.35;
-}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);background:var(--paper);min-height:100vh;overflow-x:hidden;position:relative}
 
-.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:28px 24px 56px}
+/* angled paper shapes: flat, straight edges, running off the page */
+.shapes{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.shapes span{position:absolute;display:block}
+.s1{top:0;right:0;width:46vw;max-width:640px;height:78vh;background:var(--pv1);clip-path:polygon(38% 0,100% 0,100% 100%)}
+.s2{top:0;right:0;width:30vw;max-width:420px;height:52vh;background:var(--pv2);clip-path:polygon(55% 0,100% 0,100% 100%)}
+.s3{bottom:0;left:0;width:22vw;max-width:300px;height:34vh;background:var(--line);opacity:.55;clip-path:polygon(0 30%,100% 100%,0 100%)}
 
-header{display:flex;align-items:center;gap:12px;margin-bottom:44px}
-header img{width:38px;height:38px;display:block}
-header .word{font-weight:700;font-size:21px;letter-spacing:-.01em}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:30px 24px 56px}
+header{margin-bottom:46px}
+header img{display:block;height:40px;width:auto}
 
-.intro{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center;margin-bottom:28px}
+.intro{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;margin-bottom:32px}
+h1{font-family:var(--head);font-weight:600;font-size:clamp(38px,5vw,60px);line-height:1.02;letter-spacing:-.04em;margin:0 0 20px;max-width:12ch;text-wrap:balance}
+.rule{display:flex;width:120px;height:8px;margin:0 0 22px}
+.rule i{flex:1}
+.rule i:nth-child(1){background:var(--deep)}.rule i:nth-child(2){background:var(--mid)}.rule i:nth-child(3){background:var(--light)}
+.lead p{color:var(--ink-soft);font-size:18px;max-width:36ch;margin:0 0 26px}
+.nw{white-space:nowrap}
 
-.lead{padding:8px 4px 0}
-h1 .nw{white-space:nowrap}
-h1{
-  font-size:clamp(36px,5.2vw,56px);
-  line-height:1.04;
-  letter-spacing:-.025em;
-  font-weight:750;
-  margin:0 0 18px;
-  max-width:13ch;
-  text-wrap:balance;
-}
-.rule{width:96px;height:5px;border-radius:5px;background:var(--brand);margin:0 0 22px}
-.lead p{color:var(--muted);font-size:19px;max-width:34ch;margin:0 0 26px}
+.offer{display:inline-flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--line);border-radius:4px;padding:12px 20px 12px 12px}
+.offer .badge{flex:none;width:42px;height:42px;background:var(--deep);display:grid;place-items:center}
+.offer .badge svg{width:21px;height:21px}
+.offer strong{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.offer span{display:block;color:var(--ink-soft);font-size:15px;line-height:1.35}
 
-.offer{
-  display:inline-flex;align-items:center;gap:14px;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:14px 20px 14px 14px;
-  box-shadow:var(--shadow);
-}
-.offer .badge{
-  flex:none;width:44px;height:44px;border-radius:14px;
-  background:var(--brand);
-  display:grid;place-items:center;
-}
-.offer .badge svg{width:22px;height:22px}
-.offer strong{display:block;font-weight:700;font-size:17px;line-height:1.3}
-.offer span{display:block;color:var(--muted);font-size:15px;line-height:1.35}
-
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:26px;
-  box-shadow:var(--shadow);
-}
 .prices{display:flex;flex-direction:column;gap:14px}
-.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.tier{padding:24px 24px 22px;display:flex;flex-direction:column;gap:4px}
-.tier h2{font-size:17px;font-weight:700;margin:0 0 10px;color:var(--muted);letter-spacing:0}
-.tier .amount{font-size:46px;font-weight:750;line-height:1;letter-spacing:-.03em}
-.tier .per{font-size:15px;color:var(--muted);margin:0 0 12px}
-.tier p.fit{margin:0;font-size:15.5px;line-height:1.45}
-.tier .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.prices .note{margin:2px 6px 0;color:var(--muted);font-size:15px;line-height:1.5}
-.book{padding:24px 18px 12px}
-.book-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 28px;flex-wrap:wrap;padding:0 10px 14px}
-.book-head .say{max-width:62ch}
-.book-head .say p{margin:6px 0 0;color:var(--muted);font-size:16px}
-.book-head .when{margin:0;color:var(--muted);font-size:15px}
-.book-head h2{font-size:24px;font-weight:700;margin:0;letter-spacing:-.015em}
-.frame{border-radius:16px;overflow:hidden;background:#fff}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* square white card with one folded corner, always top-right */
+.tier{position:relative;background:var(--white);border-radius:4px;padding:24px 24px 22px;
+  clip-path:polygon(0 0,calc(100% - 30px) 0,100% 30px,100% 100%,0 100%)}
+.tier::after{content:"";position:absolute;top:0;right:0;width:30px;height:30px;background:var(--light);clip-path:polygon(0 0,100% 100%,0 100%)}
+.tier.mid::after{background:var(--mid)}
+.tier h2{display:flex;align-items:center;gap:9px;font-family:var(--body);font-size:15px;font-weight:600;color:var(--ink-soft);margin:0 0 12px}
+.tier h2 i{width:9px;height:9px;background:var(--deep);flex:none}
+.tier.mid h2 i{background:var(--mid)}
+.tier .amount{font-family:var(--head);font-weight:700;font-size:68px;line-height:.95;letter-spacing:-.05em}
+.tier .per{font-size:14px;color:var(--ink-soft);margin:6px 0 14px}
+.tier p.fit{margin:0;font-size:15px;line-height:1.45}
+.prices .note{margin:2px 4px 0;color:var(--ink-soft);font-size:14px;line-height:1.5}
+
+.book{background:var(--white);border-radius:4px;padding:26px 18px 12px}
+.book-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 28px;flex-wrap:wrap;padding:0 10px 16px}
+.book-head .say{max-width:64ch}
+.book-head h2{font-family:var(--head);font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.03em;margin:0}
+.book-head .say p{margin:8px 0 0;color:var(--ink-soft);font-size:16px}
+.book-head .when{margin:0;color:var(--ink-soft);font-size:14px}
+.frame{overflow:hidden;background:#fff}
 .frame iframe{display:block;width:100%;height:1010px;border:0}
 
-footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
-footer img{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
-
-a:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+footer{margin-top:28px;display:flex;justify-content:center;align-items:center;gap:8px;color:var(--ink-soft);font-size:14px}
+footer img{width:18px;height:18px}
+a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 
 @media (max-width:860px){
   header{margin-bottom:30px}
-  .intro{grid-template-columns:1fr;gap:22px}
-  .lead p{font-size:18px}
+  header img{height:34px}
+  .intro{grid-template-columns:1fr;gap:26px}
+  .lead p{font-size:17px}
   .book{padding:20px 6px 8px}
   .frame iframe{height:1200px}
-  .ring{width:380px;height:380px;right:-170px;top:-150px}
+  .s1{width:70vw;height:40vh}.s2{width:48vw;height:28vh}
 }
 @media (max-width:420px){
   .wrap{padding:22px 16px 44px}
-  .offer{padding:12px 16px 12px 12px;gap:12px}
-  .tier{padding:20px 18px 18px}
-  .tier .amount{font-size:40px}
+  .tiers{gap:12px}
+  .tier{padding:20px 16px 18px}
+  .tier .amount{font-size:52px}
 }
 </style>
 </head>
 <body>
-<div class="backdrop" aria-hidden="true">
-  <span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="ring"></span>
-</div>
+<div class="shapes" aria-hidden="true"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
 
 <div class="wrap">
-  <header>
-    <img src="enura-mark.png" alt="" width="38" height="38">
-    <span class="word">Enura</span>
-  </header>
+  <header><img src="enura-logo.svg" alt="Enura" width="151" height="40"></header>
 
   <section class="intro">
     <div class="lead">
       <h1>Graphics for your clinic's videos</h1>
-      <div class="rule"></div>
-      <p>Simple per-video prices, and a quick, <span style="white-space:nowrap">no-pressure</span> call if you'd like to talk through the style.</p>
+      <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p>Simple per-video prices, and a quick, <span class="nw">no-pressure</span> call if you'd like to talk through the style.</p>
       <div class="offer">
         <div class="badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5.5-3.5-5.5-1S10 8 12 8zm0 0c1.5-3 5.5-3.5 5.5-1S14 8 12 8z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="3" y="8" width="18" height="13"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5.5-3.5-5.5-1S10 8 12 8zm0 0c1.5-3 5.5-3.5 5.5-1S14 8 12 8z"/></svg>
         </div>
         <div>
           <strong>Starting in January?</strong>
@@ -171,14 +123,14 @@ a:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius
 
     <div class="prices">
       <div class="tiers">
-        <div class="card tier">
-          <h2><span class="dot" style="background:var(--teal)"></span>One-off</h2>
+        <div class="tier">
+          <h2><i></i>One-off</h2>
           <div class="amount">£75</div>
           <div class="per">per video</div>
           <p class="fit">For a single video, or the odd one now and then.</p>
         </div>
-        <div class="card tier">
-          <h2><span class="dot" style="background:var(--pink)"></span>Monthly</h2>
+        <div class="tier mid">
+          <h2><i></i>Monthly</h2>
           <div class="amount">£50</div>
           <div class="per">per video</div>
           <p class="fit">When you book 4 or more videos a month.</p>
@@ -188,7 +140,7 @@ a:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius
     </div>
   </section>
 
-  <section class="card book" id="book">
+  <section class="book" id="book">
     <div class="book-head">
       <div class="say">
         <h2>Book a 15-minute chat</h2>
@@ -201,7 +153,7 @@ a:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius
     </div>
   </section>
 
-  <footer><img src="enura-mark.png" alt="">Enura makes short explainer videos for clinics.</footer>
+  <footer><img src="enura-mark.svg" alt="">Enura makes short explainer videos for clinics.</footer>
 </div>
 </body>
 </html>
